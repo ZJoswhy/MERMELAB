@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}
+Inventario | MERMELAB
+{% endblock %}
+
+{% block content %}
+
+<section class="card">
+
+    <div class="section-header">
+
+        <h1>Inventario</h1>
+
+    </div>
+
+    <table>
+
+        <tr>
+
+            <th>Ingrediente</th>
+
+            <th>Unidad</th>
+
+            <th>Stock</th>
+
+        </tr>
+
+        {% for i in ingredientes %}
+
+        <tr>
+
+            <td>{{ i.nombre }}</td>
+
+            <td>{{ i.unidad_medida_base }}</td>
+
+            <td>{{ i.stock_disponible }}</td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+</section>
+
+{% endblock %}

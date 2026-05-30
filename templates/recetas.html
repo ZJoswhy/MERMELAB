@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}
+Recetas | MERMELAB
+{% endblock %}
+
+{% block content %}
+
+<h1>Recetas MERMELAB</h1>
+
+<div class="recipe-grid">
+
+    {% for r in recetas %}
+
+    <div class="card">
+
+        <span class="recipe-badge">
+
+            Receta
+
+        </span>
+
+        <h2>
+
+            {{ r.receta }}
+
+        </h2>
+
+        <p>
+
+            {{ r.descripcion }}
+
+        </p>
+
+        <p>
+
+            Frascos:
+            {{ r.cantidad_frascos }}
+
+        </p>
+
+        <p>
+
+            Tiempo:
+            {{ r.tiempo_preparacion_min }} min
+
+        </p>
+
+        <p>
+
+            Brix:
+            {{ r.brix_min }}
+            -
+            {{ r.brix_max }}
+
+        </p>
+
+        <div class="ingredient">
+
+            {{ r.ingrediente }}
+            -
+            {{ r.cantidad }}
+            {{ r.unidad_medida }}
+
+        </div>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

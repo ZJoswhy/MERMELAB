@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}
+Usuarios
+{% endblock %}
+
+{% block content %}
+
+<section class="card">
+
+    <div class="section-header">
+
+        <h1>
+            Usuarios registrados
+        </h1>
+
+        <a
+            href="{{ url_for('registro') }}"
+            class="btn-primary"
+        >
+            + Nuevo usuario
+        </a>
+
+    </div>
+
+    <p class="muted">
+
+        Lista de usuarios registrados en MERMELAB.
+
+    </p>
+
+    {% if not usuarios %}
+
+        <p>
+            No hay usuarios registrados.
+        </p>
+
+    {% else %}
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>ID</th>
+                <th>Nombre</th>
+                <th>Apellido</th>
+                <th>Correo</th>
+                <th>Acciones</th>
+
+            </tr>
+
+        </thead>
+
+        <tbody>
+
+            {% for u in usuarios %}
+
+            <tr>
+
+                <td>
+                    {{ u.id }}
+                </td>
+
+                <td>
+                    {{ u.nombre }}
+                </td>
+
+                <td>
+                    {{ u.apellido }}
+                </td>
+
+                <td>
+                    {{ u.correo }}
+                </td>
+
+                <td>
+
+                    <a
+                        href="{{ url_for('ver_usuario', id=u.id) }}"
+                        class="btn-sm btn-info"
+                    >
+                        Ver
+                    </a>
+
+                    <a
+                        href="{{ url_for('editar_usuario', id=u.id) }}"
+                        class="btn-sm btn-edit"
+                    >
+                        Editar
+                    </a>
+
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

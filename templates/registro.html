@@ -1,0 +1,214 @@
+{% extends "base.html" %}
+
+{% block title %}
+Registro de usuario
+{% endblock %}
+
+{% block content %}
+
+<section class="card">
+
+    <h1>
+        Registro de usuario
+    </h1>
+
+    <p class="muted">
+        Complete el formulario para registrar un nuevo usuario en MERMELAB.
+    </p>
+
+    {% if errores %}
+
+    <div class="flash flash-danger">
+
+        <strong>
+            Corrige los siguientes errores:
+        </strong>
+
+        <ul>
+
+            {% for error in errores %}
+
+            <li>
+                {{ error }}
+            </li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+    {% endif %}
+
+    <form
+        action="{{ url_for('registro') }}"
+        method="POST"
+        class="form"
+        novalidate
+    >
+
+        <div class="field">
+
+            <label class="label" for="nombre">
+                Nombre
+            </label>
+
+            <input
+                class="input"
+                type="text"
+                id="nombre"
+                name="nombre"
+                placeholder="Nombre"
+                value="{{ datos.nombre if datos else '' }}"
+                required
+            >
+
+        </div>
+
+        <div class="field">
+
+            <label class="label" for="apellido">
+                Apellido
+            </label>
+
+            <input
+                class="input"
+                type="text"
+                id="apellido"
+                name="apellido"
+                placeholder="Apellido"
+                value="{{ datos.apellido if datos else '' }}"
+                required
+            >
+
+        </div>
+
+        <div class="field">
+
+            <label class="label" for="email">
+                Correo
+            </label>
+
+            <input
+                class="input"
+                type="email"
+                id="email"
+                name="email"
+                placeholder="correo@ejemplo.com"
+                value="{{ datos.email if datos else '' }}"
+                required
+            >
+
+        </div>
+
+        <div class="field">
+
+            <label class="label" for="password">
+                Contraseña
+            </label>
+
+            <div class="input-group">
+
+                <input
+                    class="input"
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Mínimo 8 caracteres"
+                    required
+                >
+
+                <button
+                    class="btn-secondary"
+                    type="button"
+                    onclick="togglePwd('password', this)"
+                >
+
+                    👁
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="field">
+
+            <label class="label" for="confirmar">
+                Confirmar contraseña
+            </label>
+
+            <div class="input-group">
+
+                <input
+                    class="input"
+                    type="password"
+                    id="confirmar"
+                    name="confirmar"
+                    placeholder="Repite la contraseña"
+                    required
+                >
+
+                <button
+                    class="btn-secondary"
+                    type="button"
+                    onclick="togglePwd('confirmar', this)"
+                >
+
+                    👁
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="actions">
+
+            <button
+                class="btn-primary"
+                type="submit"
+            >
+
+                Registrar
+
+            </button>
+
+            <button
+                class="btn-ghost"
+                type="reset"
+            >
+
+                Limpiar
+
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}
+
+<br>
+
+<a
+    href="{{ url_for('ver_usuario', id=1) }}"
+    class="btn-primary"
+>
+
+    Ver usuario de prueba
+
+</a>
+
+<br>
+
+<a
+    href="{{ url_for('ver_usuario', id=1) }}"
+    class="btn-primary"
+>
+
+    Ver usuario de prueba
+
+</a>

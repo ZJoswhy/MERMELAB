@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block title %}
+Residuos | MERMELAB
+{% endblock %}
+
+{% block content %}
+
+<section class="card">
+
+    <h1>Calcular residuos</h1>
+
+    <p class="muted">
+
+        Calcula producción útil y residuos.
+
+    </p>
+
+    <form method="POST" class="form">
+
+        <div class="field">
+
+            <label class="label">
+
+                Fruta
+
+            </label>
+
+            <select name="fruta">
+
+                {% for fruta in frutas %}
+
+                <option value="{{ fruta }}">
+
+                    {{ fruta }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+        </div>
+
+        <div class="field">
+
+            <label class="label">
+
+                Peso (lb)
+
+            </label>
+
+            <input
+                class="input"
+                type="number"
+                step="0.01"
+                name="peso"
+            >
+
+        </div>
+
+        <div class="actions">
+
+            <button
+                class="btn-primary"
+                type="submit"
+            >
+
+                Calcular
+
+            </button>
+
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

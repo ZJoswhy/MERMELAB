@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}
+Inicio | MERMELAB
+{% endblock %}
+
+{% block content %}
+
+<h1>Mermeladas disponibles</h1>
+
+<div class="recipe-grid">
+
+    {% for m in mermeladas %}
+
+    <div class="card">
+
+        <span class="recipe-badge">
+
+            Disponible
+
+        </span>
+
+        <h2>
+
+            {{ m.sabor }}
+
+        </h2>
+
+        <p>
+
+            Precio:
+            ${{ m.precio }}
+
+        </p>
+
+        <p>
+
+            Stock:
+            {{ m.stock_frascos }}
+
+            frascos
+
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

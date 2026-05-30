@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Ventas</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <div class="container">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                💰
+            </div>
+
+            Ventas
+
+        </div>
+
+    </div>
+
+</header>
+
+<main class="site-main">
+
+<div class="container">
+
+    {% for v in ventas %}
+
+    <div class="card">
+
+        <h2>
+
+            Venta #{{ v.id_venta }}
+
+        </h2>
+
+        <p>
+
+            Cliente:
+            {{ v.nombre }}
+
+        </p>
+
+        <p>
+
+            Fecha:
+            {{ v.fecha }}
+
+        </p>
+
+        <p>
+
+            Total:
+            ${{ v.total }}
+
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</main>
+
+</body>
+
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>Producción</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<header class="site-header">
+
+    <div class="container">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                🏭
+            </div>
+
+            Producción
+
+        </div>
+
+    </div>
+
+</header>
+
+<main class="site-main">
+
+<div class="container">
+
+    {% for p in datos %}
+
+    <div class="card">
+
+        <h2>
+
+            {{ p.nombre }}
+
+        </h2>
+
+        <p>
+
+            Frascos:
+            {{ p.cantidad_frascos }}
+
+        </p>
+
+        <p>
+
+            Fecha:
+            {{ p.fecha_produccion }}
+
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</main>
+
+</body>
+
+</html>

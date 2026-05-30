@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}
+Resultado | MERMELAB
+{% endblock %}
+
+{% block content %}
+
+<section class="card">
+
+    <h1>Resultado</h1>
+
+    <div class="detail-grid">
+
+        <div class="detail-row">
+
+            <div class="detail-label">
+
+                Fruta
+
+            </div>
+
+            <div class="detail-value">
+
+                {{ fruta }}
+
+            </div>
+
+        </div>
+
+        <div class="detail-row">
+
+            <div class="detail-label">
+
+                Producción útil
+
+            </div>
+
+            <div class="detail-value">
+
+                {{ produccion }} lb
+
+            </div>
+
+        </div>
+
+        <div class="detail-row">
+
+            <div class="detail-label">
+
+                Residuo
+
+            </div>
+
+            <div class="detail-value">
+
+                {{ residuo }} lb
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

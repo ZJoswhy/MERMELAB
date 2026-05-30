@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html lang="es">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+
+        {% block title %}
+        MERMELAB
+        {% endblock %}
+
+        | Sistema de Mermeladas
+
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header class="site-header">
+
+    <div class="container">
+
+        <div class="header-content">
+
+            <div class="logo">
+
+                <span class="logo-icon">
+                    🍓
+                </span>
+
+                <span class="logo-text">
+
+                    MERMELAB
+
+                </span>
+
+            </div>
+
+            <p class="header-tagline">
+
+                Sistema de gestión y producción de mermeladas
+
+            </p>
+
+        </div>
+
+    </div>
+
+</header>
+
+<!-- =========================
+     NAVBAR
+========================= -->
+
+<nav class="site-nav">
+
+    <div class="container">
+
+        <ul class="nav-list">
+
+            <li>
+
+                <a
+                    href="{{ url_for('inicio') }}"
+                    class="nav-link
+                    {% if request.endpoint == 'inicio' %}
+                    active
+                    {% endif %}"
+                >
+
+                    Inicio
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a
+                    href="{{ url_for('recetas') }}"
+                    class="nav-link
+                    {% if request.endpoint == 'recetas' %}
+                    active
+                    {% endif %}"
+                >
+
+                    Recetas
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a
+                    href="{{ url_for('inventario') }}"
+                    class="nav-link
+                    {% if request.endpoint == 'inventario' %}
+                    active
+                    {% endif %}"
+                >
+
+                    Inventario
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a
+                    href="{{ url_for('produccion') }}"
+                    class="nav-link
+                    {% if request.endpoint == 'produccion' %}
+                    active
+                    {% endif %}"
+                >
+
+                    Producción
+
+                </a>
+
+            </li>
+
+            <li>
+
+                <a
+                    href="{{ url_for('ventas') }}"
+                    class="nav-link
+                    {% if request.endpoint == 'ventas' %}
+                    active
+                    {% endif %}"
+                >
+
+                    Ventas
+
+                </a>
+
+            </li>
+
+       <li>
+
+    <a
+        href="{{ url_for('residuos') }}"
+        class="nav-link
+        {% if request.endpoint == 'residuos' %}
+        active
+        {% endif %}"
+    >
+
+        Residuos
+
+    </a>
+
+</li>
+
+    <li>
+
+        <a
+            href="{{ url_for('registro') }}"
+            class="nav-link
+            {% if request.endpoint == 'registro' %}
+            active
+            {% endif %}"
+    >
+
+        Registro
+
+    </a>
+
+</li>
+
+<li>
+
+    <a
+        href="{{ url_for('lista_usuarios') }}"
+        class="nav-link
+        {% if request.endpoint == 'lista_usuarios' %}
+        active
+        {% endif %}"
+    >
+
+        Usuarios
+
+    </a>
+
+</li>
+
+</ul>
+
+</div>
+
+</nav>
+
+<!-- =========================
+     FLASH MESSAGES
+========================= -->
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+
+    {% if messages %}
+
+        <div class="flash-container container">
+
+            {% for categoria, mensaje in messages %}
+
+                <div class="flash flash-{{ categoria }}">
+
+                    {{ mensaje }}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+{% endwith %}
+
+<!-- =========================
+     CONTENIDO PRINCIPAL
+========================= -->
+
+<main class="site-main">
+
+    <div class="container">
+
+        {% block content %}
+        {% endblock %}
+
+    </div>
+
+</main>
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer class="site-footer">
+
+    <div class="container">
+
+        <p>
+
+            MERMELAB — Sistema web para gestión de mermeladas
+
+        </p>
+
+        <p>
+
+            UTP • 2026
+
+        </p>
+
+    </div>
+
+</footer>
+
+<script
+    src="{{ url_for('static', filename='main.js') }}"
+></script>
+
+</body>
+
+</html>
